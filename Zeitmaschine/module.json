@@ -1,0 +1,14 @@
+{
+    "id": "{7E8007A5-D5C9-4D4C-9733-B097E19D47BF}",
+    "name": "Zeitmaschine",
+    "type": 3,
+    "vendor": "",
+    "aliases": [
+        "DG65-Toolkit Zeitmaschine"
+    ],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "ZEIT",
+    "url": "https://github.com/DG65/Zeitmaschine"
+}

@@ -1,0 +1,12 @@
+{
+    "id": "{F9308186-4D6C-4F2F-BDC5-B0AFEA3CE19D}",
+    "author": "DG65",
+    "name": "DG65-Toolkit Zeitmaschine",
+    "url": "https://github.com/DG65/Zeitmaschine",
+    "compatibility": {
+        "version": "9.0"
+    },
+    "version": "0.5.5",
+    "build": 14,
+    "date": 1798302555
+}

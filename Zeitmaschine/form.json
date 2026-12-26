@@ -1,0 +1,171 @@
+{
+    "elements": [
+        {
+            "type": "ExpansionPanel",
+            "name": "Help",
+            "caption": "📖  Documentation & help",
+            "expanded": false,
+            "items": [
+                {"type": "Label", "bold": true, "caption": "What can be undone?"},
+                {"type": "Label", "caption": "Name, location in the object tree, description, position, visibility, usability, icon, link target, instance settings and script texts."},
+                {"type": "Label", "bold": true, "caption": "What cannot be undone?"},
+                {"type": "Label", "caption": "Switched devices and variable values are not recorded, and neither are changes to events, profiles, presentations and archive settings. Created objects are only listed."},
+                {"type": "Label", "bold": true, "caption": "What does the recycle bin restore?"},
+                {"type": "Label", "caption": "Objects deleted together are one entry and are restored together, with name, location, settings, script text, connection, links and event settings. Variables also get back their archive with all recorded values, and with it their last recorded value. Symcon always assigns new IDs. Within the restored objects the module replaces the old IDs. Everywhere else it lists where the old ID is still used and switches the places you tick."},
+                {"type": "Label", "bold": true, "caption": "What does the recycle bin not restore?"},
+                {"type": "Label", "caption": "Media files, values of variables without an archive, what a module has stored internally (such as learned codes, calibrations or sign-ins), and archive data that you have deleted yourself. Restored events stay switched off until you have checked them. Objects that were deleted within ten minutes of being created do not appear. Changes to events, connections and archive settings reach the recycle bin with a delay of up to 20 minutes."},
+                {"type": "Label", "bold": true, "caption": "Why are some changes missing?"},
+                {"type": "Label", "caption": "Modules and scripts change objects, too. Symcon does not say who made a change. If the same object keeps changing in the same way, the module treats this as automatic and leaves it out. The list of automatic changes shows what was left out."},
+                {"type": "Label", "bold": true, "caption": "What happens to passwords?"},
+                {"type": "Label", "caption": "The history shows text settings only by name, never with their value. Steps with recognized access data are kept in memory only and cannot be undone or restored after a restart."},
+                {"type": "Label", "bold": true, "caption": "Does this replace a backup?"},
+                {"type": "Label", "caption": "No. Please keep making regular Symcon backups."}
+            ]
+        },
+        {"type": "CheckBox", "name": "Active", "caption": "Record changes"},
+        {"type": "NumberSpinner", "name": "Steps", "caption": "Undo steps", "minimum": 10, "maximum": 300},
+        {"type": "Label", "name": "StepsHint", "caption": "That many of the latest steps can be undone, and that many deletions stay in the recycle bin. Older ones are only displayed."},
+        {
+            "type": "List",
+            "name": "Ignore",
+            "caption": "Do not record",
+            "rowCount": 4,
+            "add": true,
+            "delete": true,
+            "columns": [
+                {"caption": "Object", "name": "ObjectID", "width": "auto", "add": 0, "edit": {"type": "SelectObject"}}
+            ]
+        },
+        {"type": "Label", "name": "IgnoreHint", "caption": "Changes to these objects and to everything below them do not appear in the history or in the recycle bin."},
+        {"type": "CheckBox", "name": "LearnPasswords", "caption": "Find password fields in module forms"},
+        {"type": "Label", "name": "LearnPasswordsHint", "caption": "For this, the module opens one form per installed module in the background, a few per minute, and again after an update or when settings are changed. It remembers only the names of the password fields. Some modules query their device when their form is opened. If switched off, passwords are recognized only by field names and patterns."}
+    ],
+    "actions": [
+        {"type": "Label", "name": "State", "caption": ""},
+        {
+            "type": "RowLayout",
+            "items": [
+                {"type": "Button", "caption": "↩️ Undo last step", "onClick": "echo ZEIT_AskUndo($id);"},
+                {"type": "Button", "caption": "↪️ Redo", "onClick": "echo ZEIT_AskRedo($id);"},
+                {"type": "Button", "caption": "Undo selected step", "onClick": "echo ZEIT_AskUndoStep($id, (int) ($History['StepID'] ?? 0));"},
+                {"type": "Button", "caption": "Refresh", "onClick": "ZEIT_RefreshView($id);"}
+            ]
+        },
+        {
+            "type": "List",
+            "name": "History",
+            "caption": "History",
+            "rowCount": 15,
+            "add": false,
+            "delete": false,
+            "columns": [
+                {"caption": "No.", "name": "StepID", "width": "70px"},
+                {"caption": "Time", "name": "Time", "width": "170px"},
+                {"caption": "Step", "name": "Step", "width": "auto"},
+                {"caption": "State", "name": "State", "width": "220px"}
+            ],
+            "values": []
+        },
+        {
+            "type": "PopupAlert",
+            "name": "Ask",
+            "visible": false,
+            "popup": {
+                "caption": "Make this change?",
+                "closeCaption": "Cancel",
+                "items": [
+                    {"type": "Label", "name": "AskText", "caption": ""},
+                    {"type": "Button", "name": "AskButton", "caption": "Undo now", "onClick": "echo ZEIT_UndoStep($id, 0);"}
+                ]
+            }
+        },
+        {
+            "type": "PopupAlert",
+            "name": "BinAsk",
+            "visible": false,
+            "popup": {
+                "caption": "Create these objects again?",
+                "closeCaption": "Cancel",
+                "items": [
+                    {"type": "Label", "name": "BinAskText", "caption": ""},
+                    {"type": "Button", "name": "BinAskButton", "caption": "Restore now", "onClick": "echo ZEIT_Restore($id, 0);"}
+                ]
+            }
+        },
+        {
+            "type": "ExpansionPanel",
+            "name": "BinPanel",
+            "caption": "🗑️ Recycle bin",
+            "expanded": false,
+            "items": [
+                {
+                    "type": "List",
+                    "name": "Bin",
+                    "rowCount": 8,
+                    "add": false,
+                    "delete": false,
+                    "columns": [
+                        {"caption": "No.", "name": "StepID", "width": "70px"},
+                        {"caption": "Deleted", "name": "Time", "width": "170px"},
+                        {"caption": "Content", "name": "Step", "width": "auto"},
+                        {"caption": "Objects", "name": "Count", "width": "100px"}
+                    ],
+                    "values": []
+                },
+                {
+                    "type": "RowLayout",
+                    "items": [
+                        {"type": "Button", "caption": "Restore selected entry", "onClick": "echo ZEIT_AskRestore($id, (int) ($Bin['StepID'] ?? 0));"},
+                        {"type": "Button", "caption": "🔎 Find old IDs", "onClick": "echo ZEIT_FindOldIDs($id);"}
+                    ]
+                },
+                {
+                    "type": "List",
+                    "name": "Places",
+                    "caption": "Places with an old ID",
+                    "visible": false,
+                    "rowCount": 8,
+                    "add": false,
+                    "delete": false,
+                    "columns": [
+                        {"caption": "Switch", "name": "Use", "width": "110px", "edit": {"type": "CheckBox"}},
+                        {"caption": "Object", "name": "Object", "width": "auto"},
+                        {"caption": "Place", "name": "Place", "width": "300px"},
+                        {"caption": "Restored object", "name": "IDs", "width": "350px"},
+                        {"caption": "Key", "name": "Key", "width": "0px", "visible": false}
+                    ],
+                    "values": []
+                },
+                {"type": "Label", "name": "PlacesHint", "visible": false, "caption": "Links, actions, connections, triggers and conditions are ticked. In settings, scripts and other places the number could also mean something else, so please check it before ticking. Changed instances and events work with the new object right away."},
+                {"type": "Button", "name": "PlacesButton", "visible": false, "caption": "Switch ticked places", "onClick": "$k = []; foreach ($Places as $row) { if ($row['Use']) { $k[] = $row['Key']; } } echo ZEIT_AskRewire($id, json_encode($k));"}
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "name": "AutoPanel",
+            "caption": "Automatic changes that were left out",
+            "expanded": false,
+            "items": [
+                {
+                    "type": "List",
+                    "name": "Auto",
+                    "rowCount": 8,
+                    "add": false,
+                    "delete": false,
+                    "columns": [
+                        {"caption": "Object", "name": "Object", "width": "auto"},
+                        {"caption": "Change", "name": "Change", "width": "180px"},
+                        {"caption": "Count", "name": "Count", "width": "100px"},
+                        {"caption": "Last", "name": "Last", "width": "170px"}
+                    ],
+                    "values": []
+                },
+                {"type": "Button", "caption": "Reset filter", "onClick": "echo ZEIT_ResetFilter($id);"}
+            ]
+        },
+        {"type": "Button", "caption": "Clear history", "confirm": "Really clear the whole history and the recycle bin? Nothing can then be undone or restored any more.", "onClick": "echo ZEIT_ClearHistory($id);"}
+    ],
+    "status": [
+        {"code": 201, "icon": "error", "caption": "This installation has too many objects for the available memory."}
+    ]
+}
