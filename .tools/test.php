@@ -1430,9 +1430,20 @@ function panels($z, string $part = 'elements'): array
 
 test('Formular nach Verbundregel: Reihenfolge, Hinweise, Feedback erst mit Thread', function () {
     $z = machine();
-    same(['PurposeIntroPanel', 'Help', 'Active', 'Steps', 'StepsHint', 'Ignore', 'IgnoreHint', 'LearnPasswords', 'LearnPasswordsHint', 'Panel'], panels($z));
-    has('Neuigkeiten', $z->GetConfigurationForm(), false);
-    has('Show news again', $z->GetConfigurationForm(), false);
+    same(['PurposeIntroPanel', 'NewsPanel', 'Help', 'Active', 'Steps', 'StepsHint', 'Ignore', 'IgnoreHint', 'LearnPasswords', 'LearnPasswordsHint', 'ForumHintPanel', 'Panel'], panels($z));
+    has('"onClick":"echo \'https://community.symcon.de/t/beta-modul-dg65-toolkit-zeitmaschine-', json_encode(json_decode($z->GetConfigurationForm()), JSON_UNESCAPED_SLASHES));
+    $z->AckNews();
+    $z->AckForumHint();
+    same([], array_values(array_intersect(['NewsPanel', 'ForumHintPanel'], panels($z))), 'nach dem Bestätigen weg');
+    $ohne = new class(79) extends Zeitmaschine {
+        protected function newsVersions(): array { return []; }
+        protected function forumUrl(): string { return ''; }
+    };
+    $ohne->Create();
+    same([], array_values(array_intersect(['NewsPanel', 'ForumHintPanel'], panels($ohne))), 'ohne Thread und Neuigkeiten');
+    has('Show news again', $z->GetConfigurationForm());
+    has('Neuigkeiten', $ohne->GetConfigurationForm(), false);
+    has('Show news again', $ohne->GetConfigurationForm(), false);
     $z->AckPurposeIntro();
     same(false, $z->fields['PurposeIntroPanel']['visible']);
     same('Help', panels($z)[0]);

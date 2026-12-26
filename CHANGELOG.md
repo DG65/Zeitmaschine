@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.6 (Build 15) — 26.12.2026
+
+- Neu: Das Formular verweist auf den Forum-Thread für Rückmeldungen und zeigt künftig an, was sich mit einer Version geändert hat.
+
 ## 0.5.5 (Build 14) — 26.12.2026
 
 - Erste Veröffentlichung als Beta.

@@ -1,6 +1,6 @@
 # Store-Texte (Bundle eu.dg.zeitmaschine)
 
-Entwurf für die erste Beta. Kategorien: Komfort (3) und Informationen (5).
+Stand der Beta. Kategorien: Komfort (3) und Informationen (5).
 
 ## de — Name
 DG65-Toolkit Zeitmaschine
@@ -42,20 +42,12 @@ The module follows the language of your Symcon (English or German).
 
 License: PolyForm Noncommercial 1.0.0. Private use is free, commercial use requires a separate license.
 
-## de — Versionsinformation (0.5.5)
-Erste Beta-Veröffentlichung
-- Neu: Verlauf der Änderungen im Klartext, mit Rückgängig und Wiederholen
-- Neu: Papierkorb für gelöschte Objekte, Variablen samt Archiv
-- Neu: Stellen mit alter ID finden und auf die neue umhängen
-- Neu: Automatische Änderungen werden erkannt und weggelassen
+## de — Versionsinformation (0.5.6)
+- Neu: Link zum Forum-Thread für Rückmeldungen, Fehler und Wünsche im Formular
 - Hinweis: Bisher nur mit Symcon 10.0 geprüft
 
-## en — Release notes (0.5.5)
-First beta release
-- New: history of changes in plain words, with undo and redo
-- New: recycle bin for deleted objects, variables including their archive
-- New: find places with an old ID and switch them to the new one
-- New: automatic changes are recognized and left out
+## en — Release notes (0.5.6)
+- New: link to the forum thread for feedback, bugs and wishes in the form
 - Note: tested with Symcon 10.0 only so far
 
 ## Dokumentation (de und en)

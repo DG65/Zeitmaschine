@@ -1,7 +1,7 @@
 # DG65-Toolkit Zeitmaschine
 
 [![Symcon](https://img.shields.io/badge/Symcon-PHPModul-blue.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
-[![Modul Version](https://img.shields.io/badge/Modul%20Version-0.5.5-blue.svg)](https://github.com/DG65/Zeitmaschine)
+[![Modul Version](https://img.shields.io/badge/Modul%20Version-0.5.6-blue.svg)](https://github.com/DG65/Zeitmaschine)
 [![Symcon Version](https://img.shields.io/badge/Symcon%20Version-9.0%2B-blue.svg)](https://www.symcon.de/de/service/dokumentation/installation/)
 [![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-green.svg)](LICENSE)
 [![PayPal](https://img.shields.io/badge/PayPal-Spenden-00457C.svg)](https://paypal.me/DietmarGureth)
@@ -12,7 +12,7 @@ Teil des **DG65-Toolkit** — Werkzeuge ohne Energiebezug, für jede Symcon-Inst
 
 Zeigt, was in Symcon geändert wurde, macht einzelne Schritte rückgängig und legt Gelöschtes neu an.
 
-**Stand:** Beta. Änderungen stehen im [CHANGELOG](CHANGELOG.md).
+**Stand:** Beta. Änderungen stehen im [CHANGELOG](CHANGELOG.md). Rückmeldungen, Fehler und Wünsche gern im [Forum-Thread](https://community.symcon.de/t/beta-modul-dg65-toolkit-zeitmaschine-aenderungen-rueckgaengig-machen-geloeschtes-zurueckholen/145342).
 
 ## Was das Modul kann
 

@@ -26,13 +26,17 @@ class Zeitmaschine extends IPSModule
     use ZEIT_Rewire;
     use ZEIT_PasswordFields;
 
-    private const VERSION = '0.5.5';
+    private const VERSION = '0.5.6';
     private const LIBRARY = '{F9308186-4D6C-4F2F-BDC5-B0AFEA3CE19D}';
     private const LICENSE_URL = 'https://github.com/DG65/Zeitmaschine/blob/main/LICENSE';
     private const PAYPAL_URL = 'https://paypal.me/DietmarGureth';
-    private const FORUM_URL = ''; //leer = noch kein Thread, dann entfällt das Feedback-Panel
-    //Version => Zeilen. Bleibt leer bis zur ersten Veröffentlichung, davor steht alles im CHANGELOG
-    private const NEWS_VERSIONS = [];
+    private const FORUM_URL = 'https://community.symcon.de/t/beta-modul-dg65-toolkit-zeitmaschine-aenderungen-rueckgaengig-machen-geloeschtes-zurueckholen/145342';
+    //Version => Zeilen, nur ab der ersten Veröffentlichung (0.5.5). Alles davor steht im CHANGELOG
+    private const NEWS_VERSIONS = [
+        '0.5.6' => [
+            '💬 New: this form now has a link to the forum thread for feedback, bugs and wishes.'
+        ]
+    ];
 
     //Symcon-Meldungen (Nummern statt Konstanten, damit die Prüfungen ohne Symcon laufen)
     private const MSG_KERNEL_STARTED = 10001;

@@ -3,7 +3,7 @@
 # DG65-Toolkit Zeitmaschine
 
 [![Symcon](https://img.shields.io/badge/Symcon-PHPModul-blue.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
-[![Module Version](https://img.shields.io/badge/Module%20Version-0.5.5-blue.svg)](https://github.com/DG65/Zeitmaschine)
+[![Module Version](https://img.shields.io/badge/Module%20Version-0.5.6-blue.svg)](https://github.com/DG65/Zeitmaschine)
 [![Symcon Version](https://img.shields.io/badge/Symcon%20Version-9.0%2B-blue.svg)](https://www.symcon.de/en/service/documentation/installation/)
 [![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-green.svg)](LICENSE)
 [![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C.svg)](https://paypal.me/DietmarGureth)
@@ -12,7 +12,7 @@ Part of the **DG65-Toolkit** — tools without an energy focus, for every Symcon
 
 Shows what has been changed in Symcon, undoes single steps and creates deleted objects again.
 
-**Status:** beta. Changes are listed in the [CHANGELOG](CHANGELOG.md) (German).
+**Status:** beta. Changes are listed in the [CHANGELOG](CHANGELOG.md) (German). Feedback, bugs and wishes are welcome in the [forum thread](https://community.symcon.de/t/beta-modul-dg65-toolkit-zeitmaschine-aenderungen-rueckgaengig-machen-geloeschtes-zurueckholen/145342) (German).
 
 ## What the module does
 

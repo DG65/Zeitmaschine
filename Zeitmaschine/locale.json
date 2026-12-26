@@ -171,6 +171,7 @@
             "So a wrong click, an accidentally moved branch or a deleted variable is no reason to go back to a complete backup. It does not replace regular backups.": "So ist ein falscher Klick, ein versehentlich verschobener Zweig oder eine gelöschte Variable kein Grund, eine ganze Sicherung zurückzuspielen. Regelmäßige Sicherungen ersetzt es nicht.",
             "💬  Feedback in the Symcon forum": "💬  Feedback im Symcon-Forum",
             "Zeitmaschine is in beta — feedback, bugs and wishes are explicitly welcome in the forum thread.": "Zeitmaschine ist Beta — Rückmeldungen, Fehler und Wünsche sind ausdrücklich willkommen im Forum-Thread.",
+            "💬 New: this form now has a link to the forum thread for feedback, bugs and wishes.": "💬 Neu: Dieses Formular hat jetzt einen Link zum Forum-Thread für Rückmeldungen, Fehler und Wünsche.",
             "To the forum thread": "Zum Forums-Thread",
             "🆕 Show news again": "🆕 Neuigkeiten erneut anzeigen",
             "View updated at %s.": "Ansicht aktualisiert um %s.",
